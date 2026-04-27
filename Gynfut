@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>GYNFUT - Neymar Experience</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:black;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* INTRO */
+#intro {
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+#intro h1 {
+  font-size:70px;
+  color:#00ff88;
+  letter-spacing:5px;
+  animation:cinemaIntro 2s ease;
+}
+
+@keyframes cinemaIntro {
+  0% {opacity:0; transform:scale(0.3);}
+  100% {opacity:1; transform:scale(1);}
+}
+
+/* HERO COM ZOOM */
+.hero {
+  height:100vh;
+  background:url('https://upload.wikimedia.org/wikipedia/commons/6/6d/Neymar_2018.jpg') center/cover no-repeat;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  transition:transform 0.2s;
+}
+
+.hero h1 {
+  background:rgba(0,0,0,0.6);
+  padding:20px;
+  font-size:50px;
+}
+
+/* SEÇÕES */
+section {
+  padding:120px 20px;
+  max-width:900px;
+  margin:auto;
+  opacity:0;
+  transform:translateY(80px);
+  transition:1s;
+}
+
+section.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+img {
+  width:100%;
+  border-radius:10px;
+  margin:20px 0;
+}
+
+h2 {
+  color:#00ff88;
+}
+
+/* PLAYER UI */
+.controls {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:rgba(0,0,0,0.7);
+  padding:10px;
+  border-radius:10px;
+}
+
+button {
+  background:#00ff88;
+  border:none;
+  padding:10px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <h1>GYNFUT</h1>
+</div>
+
+<audio id="bgmusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+</audio>
+
+<div class="hero" id="hero">
+  <h1>Neymar Jr - A Jornada</h1>
+</div>
+
+<section data-text="No Santos, nasceu um dos maiores talentos do futebol.">
+  <h2>🌱 Início</h2>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Neymar_Santos_2011.jpg">
+</section>
+
+<section data-text="No Barcelona, formou um dos trios mais lendários da história.">
+  <h2>✨ Barcelona</h2>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Neymar_Barcelona.jpg">
+</section>
+
+<section data-text="A maior transferência da história levou Neymar ao PSG.">
+  <h2>💰 PSG</h2>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/4/49/Neymar_PSG.jpg">
+</section>
+
+<section data-text="Pela seleção brasileira, construiu um legado eterno.">
+  <h2>🇧🇷 Seleção</h2>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Neymar_2018.jpg">
+</section>
+
+<div class="controls">
+  <button onclick="toggleAudio()">🔊 Música</button>
+</div>
+
+<script>
+
+/* INTRO */
+setTimeout(()=>{
+  document.getElementById("intro").style.display="none";
+  document.getElementById("bgmusic").play();
+},2500);
+
+/* ZOOM CINEMATOGRÁFICO */
+window.addEventListener("scroll", ()=>{
+  const hero = document.getElementById("hero");
+  let scroll = window.scrollY;
+  hero.style.transform = `scale(${1 + scroll/2000})`;
+});
+
+/* ANIMAÇÃO + IA NARRAÇÃO */
+const sections = document.querySelectorAll("section");
+let falados = new Set();
+
+window.addEventListener("scroll", ()=>{
+  sections.forEach(sec=>{
+    if(sec.getBoundingClientRect().top < window.innerHeight - 100){
+      sec.classList.add("show");
+
+      if(!falados.has(sec)){
+        narrar(sec.dataset.text);
+        falados.add(sec);
+      }
+    }
+  });
+});
+
+/* NARRAÇÃO INTELIGENTE */
+function narrar(texto){
+  const speech = new SpeechSynthesisUtterance(texto);
+  speech.lang="pt-BR";
+  speech.rate=0.95;
+  speech.pitch=1;
+  speechSynthesis.speak(speech);
+}
+
+/* CONTROLE DE AUDIO */
+function toggleAudio(){
+  let audio = document.getElementById("bgmusic");
+  if(audio.paused){
+    audio.play();
+  } else {
+    audio.pause();
+  }
+}
+
+</script>
+
+</body>
+</html>
